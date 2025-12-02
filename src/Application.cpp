@@ -32,11 +32,6 @@ void Application::Run()
     }
 }
 
-static int Clamp(int &val, int max, in min)
-{
-    val = std::min(std::max(val, min), max);
-}
-
 void Application::OnInput(const int ch)
 {
     switch(ch)
@@ -47,11 +42,9 @@ void Application::OnInput(const int ch)
 
         case INPUT_ARROW_LEFT:
         m_Highlight.option--;
-        Clamp(m_Highlight.option, 0, (m_Highlight.Location == CardManager::BoardPeices::Fountain) ? 4 : (m_Highlight.Location == CardManager::BoardPeices::Deck) ? 2 : 7);
         break;
         case INPUT_ARROW_RIGHT:
         m_Highlight.option++;
-        lamp(m_Highlight.option, 0, (m_Highlight.Location == CardManager::BoardPeices::Fountain) ? 4 : (m_Highlight.Location == CardManager::BoardPeices::Deck) ? 2 : 7);
         break;
         case INPUT_ARROW_DOWN:
             switch(m_Highlight.Location)
